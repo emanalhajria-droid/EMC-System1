@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Information - EMC</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F4F7FA;
+            color: #243746;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #176B87;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 2px solid #D9E6EF;
+        }
+
+        .info-item {
+            padding: 18px 0;
+            border-bottom: 2px solid #E8EDF1;
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #12566F;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 19px;
+        }
+
+        .info-input {
+            display: none;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px solid #D9E6EF;
+            border-radius: 8px;
+            font-size: 18px;
+            color: #243746;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 22px;
+            background: #176B87;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #saveBtn {
+            display: none;
+            background: #287A55;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 22px;
+            color: white;
+            background: #176B87;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Patient Information</h1>
+        <p>Electronic Medical Chart (EMC)</p>
+    </header>
+
+    <div class="container">
+
+        <div class="info-card">
+
+            <div class="info-item">
+                <span class="label">Full Name:</span>
+                <span class="display-value">Sample Patient</span>
+                <input class="info-input" type="text" value="Sample Patient">
+            </div>
+
+            <div class="info-item">
+                <span class="label">Age:</span>
+                <span class="display-value">25</span>
+                <input class="info-input" type="number" value="25">
+            </div>
+
+            <div class="info-item">
+                <span class="label">Gender:</span>
+                <span class="display-value">Female</span>
+                <input class="info-input" type="text" value="Female">
+            </div>
+
+            <div class="info-item">
+                <span class="label">Contact Number:</span>
+                <span class="display-value">90000000</span>
+                <input class="info-input" type="tel" value="90000000">
+            </div>
+
+            <div class="info-item">
+                <span class="label">ID Number:</span>
+                <span class="display-value">12345678</span>
+                <input class="info-input" type="text" value="12345678">
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button id="editBtn" onclick="editInformation()">
+                Edit Information
+            </button>
+
+            <button id="saveBtn" onclick="saveInformation()">
+                Save Changes
+            </button>
+        </div>
+
+        <a class="back-link" href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script>
+        function editInformation() {
+            document.querySelectorAll(".display-value").forEach(item => {
+                item.style.display = "none";
+            });
+
+            document.querySelectorAll(".info-input").forEach(item => {
+                item.style.display = "block";
+            });
+
+            document.getElementById("editBtn").style.display = "none";
+            document.getElementById("saveBtn").style.display = "inline-block";
+        }
+
+        function saveInformation() {
+            const values = document.querySelectorAll(".display-value");
+            const inputs = document.querySelectorAll(".info-input");
+
+            inputs.forEach((input, index) => {
+                values[index].textContent = input.value;
+                values[index].style.display = "inline";
+                input.style.display = "none";
+            });
+
+            document.getElementById("editBtn").style.display = "inline-block";
+            document.getElementById("saveBtn").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

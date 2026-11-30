@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical History - EMC</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F4F7FA;
+            color: #243746;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #176B87;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 2px solid #D9E6EF;
+        }
+
+        .info-item {
+            padding: 18px 0;
+            border-bottom: 2px solid #E8EDF1;
+            font-size: 19px;
+            line-height: 1.6;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #12566F;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 19px;
+        }
+
+        .display-value {
+            display: inline;
+        }
+
+        .info-input {
+            display: none;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px solid #D9E6EF;
+            border-radius: 8px;
+            font-size: 18px;
+            color: #243746;
+            font-family: Arial, sans-serif;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 22px;
+            background: #176B87;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #saveBtn {
+            display: none;
+            background: #287A55;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 14px 22px;
+            background-color: #176B87;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Medical History</h1>
+        <p>Electronic Medical Chart (EMC)</p>
+    </header>
+
+    <div class="container">
+
+        <div class="info-card">
+
+            <div class="info-item">
+                <span class="label">Past Illnesses</span>
+                <span class="display-value">No previous illnesses recorded.</span>
+                <textarea class="info-input">No previous illnesses recorded.</textarea>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Previous Surgeries</span>
+                <span class="display-value">No previous surgeries recorded.</span>
+                <textarea class="info-input">No previous surgeries recorded.</textarea>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Allergies</span>
+                <span class="display-value">No known allergies.</span>
+                <textarea class="info-input">No known allergies.</textarea>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Family Medical History</span>
+                <span class="display-value">No family medical history recorded.</span>
+                <textarea class="info-input">No family medical history recorded.</textarea>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button id="editBtn" onclick="editInformation()">
+                Edit Information
+            </button>
+
+            <button id="saveBtn" onclick="saveInformation()">
+                Save Changes
+            </button>
+        </div>
+
+        <a class="back-link" href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script>
+        function editInformation() {
+            document.querySelectorAll(".display-value").forEach(item => {
+                item.style.display = "none";
+            });
+
+            document.querySelectorAll(".info-input").forEach(item => {
+                item.style.display = "block";
+            });
+
+            document.getElementById("editBtn").style.display = "none";
+            document.getElementById("saveBtn").style.display = "inline-block";
+        }
+
+        function saveInformation() {
+            const values = document.querySelectorAll(".display-value");
+            const inputs = document.querySelectorAll(".info-input");
+
+            inputs.forEach((input, index) => {
+                values[index].textContent = input.value;
+                values[index].style.display = "inline";
+                input.style.display = "none";
+            });
+
+            document.getElementById("editBtn").style.display = "inline-block";
+            document.getElementById("saveBtn").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
